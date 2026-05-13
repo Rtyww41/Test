@@ -1,0 +1,9 @@
+namespace Test_1125.Models;
+
+public class Test
+{
+    public int Id { get; set; }
+    public string Title { get; set; }
+    public int AuthorId { get; set; }
+    
+}
