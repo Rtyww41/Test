@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "30qdYD/v/sY=",
+  "dgSpecHash": "CGZUPz+WZmo=",
   "success": true,
-  "projectFilePath": "C:\\Users\\student\\source\\repos\\Test_1125\\Test_1125\\Test_1125.csproj",
+  "projectFilePath": "C:\\Users\\student\\Desktop\\Новая папка (3)\\Test\\Test_1125\\Test_1125\\Test_1125.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\student\\.nuget\\packages\\avalonia\\11.3.4\\avalonia.11.3.4.nupkg.sha512",
     "C:\\Users\\student\\.nuget\\packages\\avalonia.angle.windows.natives\\2.1.25547.20250602\\avalonia.angle.windows.natives.2.1.25547.20250602.nupkg.sha512",
