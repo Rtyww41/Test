@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using Microsoft.Extensions.Options;
 using MySqlConnector;
 using Test_1125.Models;
@@ -46,7 +47,7 @@ public class TypeQuestionRepository
         }
         finally
         {
-            if (connection.State == Connection.Open)
+            if (connection.State == ConnectionState.Open)
                 connection.Close();
         }
         return types;
