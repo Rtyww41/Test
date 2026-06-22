@@ -1,0 +1,86 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:Test_1125.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="440" d:DesignHeight="600"
+        x:Class="Test_1125.Views.RegistrationWindow"
+        x:DataType="viewModels:RegistrationWindowViewModel"
+        Title="RegisterWindow">
+         <Grid ColumnDefinitions="2*,3*">
+        <Border Grid.Column="0"
+                Background="#2E5BFF">
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="20">
+                <TextBlock Text="Система тестирования"
+                           FontSize="34"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+                <TextBlock Text="Создание аккаунта"
+                           FontSize="22"
+                           Foreground="White"/>
+                <TextBlock Text="Заполните данные для регистрации"
+                           FontSize="16"
+                           Foreground="#DCE5FF"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+        <Grid Grid.Column="1">
+            <StackPanel Width="420"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Spacing="12">
+                <TextBlock Text="Регистрация"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Foreground="White"/>
+                <TextBlock Text="Логин"
+                           Foreground="White"/>
+                <TextBox Text="{Binding Login}"
+                         Watermark="Введите логин"
+                         Height="45"/>
+                <TextBlock Text="Пароль"
+                           Foreground="White"/>
+                <TextBox Text="{Binding Password}"
+                         PasswordChar="*"
+                         Watermark="Введите пароль"
+                         Height="45"/>
+                <TextBlock Text="Повторите пароль"
+                           Foreground="White"/>
+                <TextBox Text="{Binding ConfirmPassword}"
+                         PasswordChar="*"
+                         Watermark="Повторите пароль"
+                         Height="45"/>
+                <TextBlock Text="Роль"
+                           Foreground="White"/>
+                <ComboBox ItemsSource="{Binding Roles}"
+                          SelectedItem="{Binding SelectedRole}"
+                          Height="45">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Title}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="Red"
+                           TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding SuccessMessage}"
+                           Foreground="LightGreen"
+                           TextWrapping="Wrap"/>
+                <Button Content="Зарегистрироваться"
+                        Height="50"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Background="#2E5BFF"
+                        Foreground="White"
+                        Command="{Binding RegisterCommand}"/>
+                <Button Content="Назад к авторизации"
+                        Height="45"
+                        Command="{Binding GoToAuthorizationCommand}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

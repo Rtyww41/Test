@@ -8,7 +8,6 @@ namespace Test_1125.DB;
 public class UserAnswerRepository
 {
     private MySqlConnection connection;
-
     public UserAnswerRepository(IOptions<DatabaseConnection> option)
     {
         connection = new MySqlConnection(option.Value.ConnectionString);
@@ -28,13 +27,11 @@ public class UserAnswerRepository
                 mc.Parameters.AddWithValue("openanswertext", userAnswer.OpenAnswerText);
                 mc.ExecuteNonQuery();
             }
-
             connection.Close();
         }
         catch (Exception e)
         {
             Console.WriteLine(e);
         }
-       
     }
 }

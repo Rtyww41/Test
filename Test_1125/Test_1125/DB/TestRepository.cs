@@ -9,47 +9,55 @@ namespace Test_1125.DB;
 
 public class TestRepository
 {
-    private MySqlConnection connection;
-
-    public TestRepository(IOptions<DatabaseConnection> conString)
+    private readonly string _connectionString;
+    public TestRepository(IOptions<DatabaseConnection> connection)
     {
-        connection = new MySqlConnection(conString.Value.ConnectionString);
+        _connectionString = connection.Value.ConnectionString;
     }
-
+    
     public List<Test> GetAll()
     {
-        List<Test> test = new List<Test>();
+        var list = new List<Test>();
+        string sql = "SELECT id, title, description FROM tests";
         try
         {
-            connection.Open();
-            string sql = "select * from Tests;";
-            using (var mc = new MySqlCommand(sql, connection))
-            using (var dr = mc.ExecuteReader())
+            using var conn = new MySqlConnection(_connectionString);
+            conn.Open();
+            using var cmd = new MySqlCommand(sql, conn);
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
             {
-                while (dr.Read())
+                list.Add(new Test
                 {
-                    test.Add(new Test
-                    {
-                        Id = dr.GetInt32("id"),
-                        Title = dr.GetString("title"),
-                        AuthorId =  dr.GetInt32("author_id")
-                    });
-                }
+                    Id = reader.GetInt32("id"),
+                    Title = reader.GetString("title"),
+                    Description = reader.IsDBNull(reader.GetOrdinal("description")) ? "" : reader.GetString("description")
+                });
             }
         }
-        catch (MySqlException ex)
+        catch (Exception ex)
         {
             Console.WriteLine(ex);
         }
-        catch (Exception e)
+        return list;
+    }
+    
+    public int Add(Test test)
+    {
+        string sql = "INSERT INTO tests (title, description) VALUES (@title, @description); SELECT LAST_INSERT_ID();";
+        try
         {
-            Console.WriteLine(e);
+            using var conn = new MySqlConnection(_connectionString);
+            conn.Open();
+            using var cmd = new MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@title", test.Title);
+            cmd.Parameters.AddWithValue("@description", test.Description);
+            return Convert.ToInt32(cmd.ExecuteScalar());
         }
-        finally
+        catch (Exception ex)
         {
-            if (connection.State == ConnectionState.Open)
-                connection.Close();
+            Console.WriteLine(ex);
+            return 0;
         }
-        return test;
     }
 }

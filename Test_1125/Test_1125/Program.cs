@@ -26,13 +26,29 @@ sealed class Program
             }).
             ConfigureServices((c, s) =>
             {
-                s.Configure<DatabaseConnection>(c.Configuration.GetSection("DatabaseConection"));
+                s.Configure<DatabaseConnection>(c.Configuration.GetSection("DatabaseConnection"));
                 s.AddTransient<MainWindow>();
                 s.AddTransient<MainWindowViewModel>();
                 s.AddTransient<TestRepository>();
                 s.AddTransient<TestWindowViewModel>();
+                s.AddTransient<TestWindow>();
+                s.AddTransient<QuestionRepository>();
                 s.AddTransient<ResultRepository>();
                 s.AddTransient<ResultWindowViewModel>();
+                s.AddTransient<ResultWindow>();
+                s.AddTransient<UserRepository>();
+                s.AddTransient<AuthorizationWindowViewModel>();
+                s.AddTransient<AuthorizationWindow>();
+                s.AddTransient<RegistrationWindowViewModel>();
+                s.AddTransient<RegistrationWindow>();
+                s.AddTransient<UserAnswerRepository>();
+                s.AddTransient<AnswerRepository>();
+                s.AddTransient<RoleRepository>();
+                s.AddTransient<RoleWindowViewModel>();
+                s.AddTransient<RoleWindow>();
+                s.AddTransient<QuestionTypeRepository>();
+                s.AddTransient<TeacherWindowViewModel>();
+                s.AddTransient<TeacherWindow>();
             }).
             Build();
         BuildAvaloniaApp(host.Services)

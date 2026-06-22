@@ -7,14 +7,75 @@
         x:Class="Test_1125.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="Test_1125">
-
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainWindowViewModel/>
-    </Design.DataContext>
-
-    <TextBlock Text="{Binding Greeting}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-
+        Title="Тест"
+         WindowStartupLocation="CenterScreen"
+        Background="#121212"
+        Width="600" Height="500"
+        CanResize="True">
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="500">
+        <Border Background="#1E1E1E"
+                BorderBrush="#2D2D2D"
+                BorderThickness="1"
+                CornerRadius="16"
+                Padding="40">
+            <StackPanel Spacing="24">
+                <StackPanel Spacing="8" HorizontalAlignment="Center">
+                    <TextBlock Text="Добро пожаловать" 
+                               FontSize="28" 
+                               FontWeight="Bold" 
+                               Foreground="White"/>
+                    <TextBlock Text="Авторизуйтесь, чтобы начать тестирование" 
+                               FontSize="14" 
+                               Foreground="#888888" 
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+                <Separator Background="#2D2D2D" Height="1"/>
+                <StackPanel Spacing="20">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Имя пользователя" Foreground="#AAAAAA" FontWeight="SemiBold"/>
+                        <TextBox Text="{Binding Username, Mode=TwoWay}"
+                                 Watermark="Введите ваше имя..."
+                                 FontSize="16"
+                                 Height="50"
+                                 Background="#252525"
+                                 Foreground="White"
+                                 BorderBrush="#444444"
+                                 VerticalContentAlignment="Center"
+                                 CornerRadius="8"/>
+                    </StackPanel>
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Доступные тесты" Foreground="#AAAAAA" FontWeight="SemiBold"/>
+                        <ComboBox ItemsSource="{Binding Tests}"
+                                  SelectedItem="{Binding SelectedTest}"
+                                  DisplayMemberBinding="{Binding Title}"
+                                  HorizontalAlignment="Stretch"
+                                  FontSize="16"
+                                  Height="50"
+                                  Background="#252525"
+                                  Foreground="White"
+                                  BorderBrush="#444444"
+                                  CornerRadius="8"/>
+                    </StackPanel>
+                </StackPanel>
+                <Button Content="ПРИСТУПИТЬ К ТЕСТУ"
+                        Command="{Binding StartTestsCommand}"
+                        HorizontalAlignment="Stretch"
+                        Height="55"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Background="#007ACC"
+                        Foreground="White"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        CornerRadius="8"
+                        Margin="0,10,0,0">
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover">
+                            <Setter Property="Background" Value="#005A9E"/>
+                        </Style>
+                    </Button.Styles>
+                </Button>
+            </StackPanel>
+        </Border>
+    </Grid>
 </Window>

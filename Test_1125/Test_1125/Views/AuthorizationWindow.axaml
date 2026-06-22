@@ -1,0 +1,56 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:Test_1125.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="420" d:DesignHeight="520"
+        x:Class="Test_1125.Views.AuthorizationWindow"
+        x:DataType="viewModels:AuthorizationWindowViewModel"
+        Title="Авторизация">
+     <Grid ColumnDefinitions="2*,3*">
+        <Border Grid.Column="0"
+                Background="#2E5BFF">
+            <StackPanel VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Spacing="20">
+                <TextBlock Text="Система тестирования"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+                <TextBlock Text="Авторизация пользователей"
+                           FontSize="18"
+                           Foreground="White"/>
+            </StackPanel>
+        </Border>
+        <Grid Grid.Column="1">
+            <Border Width="400"
+                    Padding="30"
+                    CornerRadius="15"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="Вход"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Логин"/>
+                    <TextBox Text="{Binding Login}"
+                             Watermark="Введите логин"/>
+                    <TextBlock Text="Пароль"/>
+                    <TextBox Text="{Binding Password}"
+                             PasswordChar="*"
+                             Watermark="Введите пароль"/>
+                    <TextBlock Text="{Binding ErrorMessage}"
+                               Foreground="Red"
+                               TextWrapping="Wrap"/>
+                    <Button Content="Войти"
+                            Height="45"
+                            Command="{Binding AuthorizeCommand}"/>
+                    <Button Content="Регистрация"
+                            Height="45"
+                            Command="{Binding GoToRegistrationCommand}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

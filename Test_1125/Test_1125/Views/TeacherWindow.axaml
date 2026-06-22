@@ -1,0 +1,86 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:Test_1125.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Test_1125.Views.TeacherWindow"
+        x:DataType="viewModels:TeacherWindowViewModel"
+        Title="TeacherWindow"
+        Background="#121212"
+        WindowStartupLocation="CenterScreen"
+        Width="900" Height="700">
+    <Grid ColumnDefinitions="300, *">
+        <Border Grid.Column="0" Background="#1E1E1E" Margin="10" CornerRadius="10">
+            <StackPanel Margin="15">
+                <TextBlock Text="Ваши тесты" FontSize="18" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
+                <ListBox ItemsSource="{Binding Tests}" Background="Transparent" BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,5">
+                                <TextBlock Text="{Binding Title}" FontWeight="Bold" Foreground="#007ACC"/>
+                                <TextBlock Text="{Binding Description}" FontSize="12" Foreground="#AAAAAA" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+        </Border>
+        <ScrollViewer Grid.Column="1" Margin="10">
+            <Border Background="#1E1E1E" CornerRadius="10" Padding="20">
+                <StackPanel Spacing="15">
+                    <TextBlock Text="Создание нового теста" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                    <TextBox Text="{Binding NewTestTitle}" Watermark="Название теста" Background="#2D2D2D" Foreground="White" BorderBrush="#444444"/>
+                    <TextBox Text="{Binding NewTestDescription}" Watermark="Описание" Background="#2D2D2D" Foreground="White" BorderBrush="#444444" Height="60" TextWrapping="Wrap"/>
+                    <Separator Background="#333333"/>
+                    <DockPanel>
+                        <TextBlock Text="Вопросы" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Foreground="White"/>
+                        <Button Content="+ Добавить вопрос" Command="{Binding AddQuestionCommand}" HorizontalAlignment="Right" Background="#2ECC71" Foreground="White" CornerRadius="5"/>
+                    </DockPanel>
+                    <ItemsControl ItemsSource="{Binding NewQuestions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#252525" BorderBrush="#333333" BorderThickness="1" CornerRadius="8" Margin="0,8" Padding="15">
+                                    <StackPanel Spacing="10">
+                                        <Grid ColumnDefinitions="*, Auto, Auto">
+                                            <TextBox Grid.Column="0" Text="{Binding QuestionText}" Watermark="Текст вопроса" Background="#121212" Foreground="White"/>
+                                            <ComboBox Grid.Column="1" Margin="10,0" SelectedIndex="{Binding TypeIndex}" Width="180" Background="#121212" Foreground="White">
+                                                <ComboBoxItem Content="Один верный"/>
+                                                <ComboBoxItem Content="Множественный выбор"/>
+                                                <ComboBoxItem Content="Текстовый ответ"/>
+                                            </ComboBox>
+                                            <Button Grid.Column="2" Content="✕" 
+                                                    Command="{Binding $parent[ItemsControl].((viewModels:TeacherWindowViewModel)DataContext).RemoveQuestionCommand}" 
+                                                    CommandParameter="{Binding}" 
+                                                    Background="#663333" Foreground="#FFCCCC" Margin="10,0,0,0"/>
+                                        </Grid>
+                                        <StackPanel IsVisible="{Binding IsChoiceType}" Spacing="5">
+                                            <ItemsControl ItemsSource="{Binding Answers}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid ColumnDefinitions="*, 80, 100" Margin="0,2">
+                                                            <TextBox Grid.Column="0" Text="{Binding Text}" Watermark="Вариант ответа" Background="#121212" Foreground="White"/>
+                                                            <NumericUpDown Grid.Column="1" Value="{Binding Points}" Minimum="0" Background="#121212" Foreground="White"/>
+                                                            <CheckBox Grid.Column="2" IsChecked="{Binding IsCorrect}" Content="Верный" Foreground="White" Margin="10,0,0,0"/>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <Button Content="+ Добавить вариант" Command="{Binding AddAnswerCommand}" Background="#333333" Foreground="White" FontSize="11"/>
+                                        </StackPanel>
+                                        <StackPanel IsVisible="{Binding IsTextType}">
+                                            <TextBox Text="{Binding TargetTextAnswer}" Watermark="Правильный ответ" Background="#121212" Foreground="White"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Content="СОХРАНИТЬ ТЕСТ В БАЗУ" Command="{Binding SaveTestCommand}" 
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" 
+                            Background="#007ACC" Foreground="White" FontSize="16" FontWeight="Bold" Padding="15" CornerRadius="8"/>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Window>

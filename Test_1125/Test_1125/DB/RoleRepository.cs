@@ -10,7 +10,6 @@ namespace Test_1125.DB;
 public class RoleRepository
 {
     private MySqlConnection connection;
-
     public RoleRepository(IOptions<DatabaseConnection> conString)
     {
         connection = new MySqlConnection(conString.Value.ConnectionString);
@@ -22,7 +21,7 @@ public class RoleRepository
         try
         {
             connection.Open();
-            string sql = "select * from Roles";
+            string sql = "select id, title from roles";
             using (var mc = new MySqlCommand(sql, connection))
             using (var dr = mc.ExecuteReader())
             {

@@ -1,0 +1,164 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:Test_1125.ViewModels"
+        xmlns:models="clr-namespace:Test_1125.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Test_1125.Views.TestWindow"
+        x:DataType="viewModels:TestWindowViewModel"
+        Title="TestWindow"
+        WindowStartupLocation="CenterScreen"
+        Background="#121212"
+        MinWidth="800" MinHeight="500">
+    <Grid RowDefinitions="*, Auto" Margin="20">
+        <Grid Grid.Row="0" ColumnDefinitions="320, *">
+            <Border Grid.Column="0"
+                    Background="#1E1E1E"
+                    BorderBrush="#2D2D2D"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="15"
+                    Margin="0,0,15,0">
+                <Grid RowDefinitions="Auto, *">
+                    <TextBlock Grid.Row="0"
+                               Text="Список вопросов"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#FFFFFF"
+                               Margin="0,0,0,15"/>
+                    <ListBox Grid.Row="1"
+                             ItemsSource="{Binding Questions}"
+                             SelectedItem="{Binding SelectedQuestion}"
+                             Background="Transparent"
+                             BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding QuestionText}"
+                                           TextWrapping="Wrap"
+                                           FontSize="14"
+                                           Foreground="#E0E0E0"
+                                           Margin="5,4"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+            <Border Grid.Column="1"
+                    Background="#1E1E1E"
+                    BorderBrush="#2D2D2D"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="25">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="20">
+                        <TextBlock Text="{Binding SelectedQuestion.QuestionText}"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="#FFFFFF"
+                                   TextWrapping="Wrap"/>
+                        <Separator Background="#2D2D2D" Height="1"/>
+                        <StackPanel IsVisible="{Binding IsSingleChoice}" Spacing="12">
+                            <TextBlock Text="Выберите один правильный ответ:"
+                                       FontSize="14"
+                                       Foreground="#888888"
+                                       FontWeight="Medium"/>
+                            <ItemsControl ItemsSource="{Binding CurrentAnswers}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Answer">
+                                        <RadioButton Content="{Binding Text}"
+                                                     GroupName="AnswersGroup"
+                                                     IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                     FontSize="15"
+                                                     Foreground="#E0E0E0"
+                                                     Margin="0,6"
+                                                     TextBlock.TextWrapping="Wrap"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                        <StackPanel IsVisible="{Binding IsMultipleChoice}" Spacing="12">
+                            <TextBlock Text="Выберите один или несколько правильных ответов:"
+                                       FontSize="14"
+                                       Foreground="#888888"
+                                       FontWeight="Medium"/>
+                            <ItemsControl ItemsSource="{Binding CurrentAnswers}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Answer">
+                                        <CheckBox Content="{Binding Text}"
+                                                  IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                                  FontSize="15"
+                                                  Foreground="#E0E0E0"
+                                                  Margin="0,6"
+                                                  TextBlock.TextWrapping="Wrap"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                        <StackPanel IsVisible="{Binding IsText}" Spacing="12">
+                            <TextBlock Text="Введите ваш ответ в поле ниже:"
+                                       FontSize="14"
+                                       Foreground="#888888"
+                                       FontWeight="Medium"/>
+                            <TextBox Text="{Binding CurrentText, Mode=TwoWay}"
+                                     Watermark="Напишите ответ здесь..."
+                                     FontSize="15"
+                                     Height="45"
+                                     Background="#2D2D2D"
+                                     Foreground="#FFFFFF"
+                                     BorderBrush="#444444"
+                                     VerticalContentAlignment="Center"
+                                     CornerRadius="6"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+        <Border Grid.Row="1"
+                Background="#1E1E1E"
+                BorderBrush="#2D2D2D"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="15"
+                Margin="0,15,0,0">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Button Grid.Column="0"
+                        Command="{Binding PreviousCommand}"
+                        Content="← Назад"
+                        Width="120"
+                        Height="42"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Background="#2D2D2D"
+                        Foreground="#FFFFFF"
+                        BorderBrush="#444444"
+                        BorderThickness="1"
+                        FontWeight="SemiBold"
+                        CornerRadius="6"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12">
+                    <Button Command="{Binding NextCommand}"
+                            Content="Вперед →"
+                            Width="120"
+                            Height="42"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Background="#007ACC"
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            CornerRadius="6"/>
+                    <Button Command="{Binding EndTestCommand}"
+                            IsEnabled="{Binding AllAnswerDone}"
+                            Content="Завершить тест"
+                            Width="160"
+                            Height="42"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Background="#10893E"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            CornerRadius="6"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

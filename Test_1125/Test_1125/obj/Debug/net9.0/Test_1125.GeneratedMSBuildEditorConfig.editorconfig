@@ -26,8 +26,26 @@ build_property.EnableCodeStyleSeverity =
 [C:/Users/HUAWEI/Desktop/Test/Test_1125/Test_1125/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
+[C:/Users/HUAWEI/Desktop/Test/Test_1125/Test_1125/Views/AuthorizationWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
 [C:/Users/HUAWEI/Desktop/Test/Test_1125/Test_1125/Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
+[C:/Users/HUAWEI/Desktop/Test/Test_1125/Test_1125/Views/RegistrationWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
 [C:/Users/HUAWEI/Desktop/Test/Test_1125/Test_1125/Views/ResultWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/HUAWEI/Desktop/Test/Test_1125/Test_1125/Views/RoleWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/HUAWEI/Desktop/Test/Test_1125/Test_1125/Views/TeacherWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/HUAWEI/Desktop/Test/Test_1125/Test_1125/Views/TestWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/HUAWEI/Desktop/Test/Test_1125/Test_1125/Views/UserAnswer.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

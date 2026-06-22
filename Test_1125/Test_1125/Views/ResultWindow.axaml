@@ -2,8 +2,56 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:viewModels="clr-namespace:Test_1125.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="400"
         x:Class="Test_1125.Views.ResultWindow"
-        Title="ResultWindow">
-    Welcome to Avalonia!
+        x:DataType="viewModels:ResultWindowViewModel"
+        Title="Результаты тестирования">
+         <Border Background="#1E1E2E"
+            Padding="25">
+        <StackPanel Spacing="15">
+            <TextBlock Text="Результаты тестирования"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+            <Border Background="#313244"
+                    CornerRadius="10"
+                    Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="{Binding Title}"
+                               FontSize="22"
+                               FontWeight="Bold"/>
+                    <Separator/>
+                    <Grid ColumnDefinitions="150,*"
+                          RowDefinitions="Auto,Auto,Auto,Auto">
+                        <TextBlock Grid.Row="0"
+                                   Text="Пользователь:"/>
+                        <TextBlock Grid.Row="0"
+                                   Grid.Column="1"
+                                   Text="{Binding Result.Username}"/>
+                        <TextBlock Grid.Row="1"
+                                   Text="Результат:"/>
+                        <TextBlock Grid.Row="1"
+                                   Grid.Column="1"
+                                   Text="{Binding ScoreText}"/>
+                        <TextBlock Grid.Row="2"
+                                   Text="Процент:"/>
+                        <TextBlock Grid.Row="2"
+                                   Grid.Column="1"
+                                   Text="{Binding Percentage, StringFormat={}{0:F2}%}"/>
+                        <TextBlock Grid.Row="3"
+                                   Text="Оценка:"/>
+                        <TextBlock Grid.Row="3"
+                                   Grid.Column="1"
+                                   FontWeight="Bold"
+                                   Text="{Binding Result.Grade}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Button Content="Закрыть"
+                    Width="150"
+                    HorizontalAlignment="Center"
+                    Click="Close_Click"/>
+        </StackPanel>
+    </Border>
 </Window>

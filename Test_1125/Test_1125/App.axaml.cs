@@ -4,7 +4,11 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core;
 using Avalonia.Data.Core.Plugins;
 using System.Linq;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Microsoft.Extensions.DependencyInjection;
+using Test_1125.Models;
 using Test_1125.ViewModels;
 using Test_1125.Views;
 
@@ -18,6 +22,7 @@ public partial class App : Application
     {
         _serviceProvider = serviceProvider;
     }
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -30,12 +35,12 @@ public partial class App : Application
             // Avoid duplicate validations from both Avalonia and the CommunityToolkit. 
             // More info: https://docs.avaloniaui.net/docs/guides/development-guides/data-validation#manage-validationplugins
             DisableAvaloniaDataAnnotationValidation();
-            
-            
-            desktop.MainWindow = new MainWindow
-            {
-                DataContext = new MainWindowViewModel(),
-            };
+
+            var vm = _serviceProvider.GetRequiredService<AuthorizationWindowViewModel>();
+            var win = _serviceProvider.GetRequiredService<AuthorizationWindow>();
+            win.DataContext = vm;
+            vm.SetClose(win.Close);
+            desktop.MainWindow = win;
         }
 
         base.OnFrameworkInitializationCompleted();
